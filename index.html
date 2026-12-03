@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Educacional - Alfabetização</title>
+  <!-- Fonte arredondada e legível para alfabetização -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Arquivo CSS separado -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Container Principal Mobile-First -->
+  <div id="app-shell">
+
+    <!-- Toast Flutuante de Feedback -->
+    <div id="toast-banner" class="toast-banner hidden">
+      <span id="toast-message">Mensagem</span>
+    </div>
+
+    <!-- ==================================================================
+         TELA 1: LOGIN
+    ================================================================== -->
+    <section id="screen-login" class="screen active screen-login">
+      <div class="login-header">
+        <div class="mascote-circle" title="Mascote Guia">
+          <svg viewBox="0 0 80 80" class="mascote-svg">
+            <circle cx="40" cy="40" r="37" fill="#E6F4EA" stroke="#1E9E63" stroke-width="2" />
+            <path d="M18 70 C18 54, 62 54, 62 70 Z" fill="#2563EB" />
+            <path d="M32 56 L40 65 L48 56" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="35" y="48" width="10" height="8" rx="3" fill="#E0A96D" />
+            <circle cx="40" cy="39" r="15" fill="#F2C185" />
+            <circle cx="34.5" cy="38" r="2.2" fill="#1E293B" />
+            <circle cx="45.5" cy="38" r="2.2" fill="#1E293B" />
+            <path d="M34 45 Q40 50 46 45" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="40" cy="26" rx="26" ry="6" fill="#FACC15" stroke="#CA8A04" stroke-width="1.8" />
+            <path d="M24 26 C24 14, 56 14, 56 26 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="1.8" />
+            <rect x="24" y="22.5" width="32" height="3.5" rx="1.5" fill="#DC2626" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="login-body">
+        <div class="login-title-box">
+          <span class="badge-pill">App Educacional</span>
+          <h1 class="main-title">Alfabetização</h1>
+        </div>
+
+        <input type="tel" id="input-celular" placeholder="CELULAR" class="input-mint" />
+        <input type="password" id="input-senha" placeholder="SENHA" class="input-mint" />
+
+        <div class="login-actions">
+          <button onclick="fazerLogin()" class="btn-entrar">ENTRAR</button>
+          <button onclick="exibirToast('📩 Código de recuperação enviado por SMS!')" class="link-forgot">
+            ESQUECEU A SENHA
+          </button>
+        </div>
+
+        <button onclick="exibirToast('✨ Toque em ENTRAR para acessar o app da Lindalva!')" class="link-create">
+          CRIAR CONTA
+        </button>
+      </div>
+
+      <p class="footer-hint">Toque em ENTRAR para começar</p>
+    </section>
+
+    <!-- ==================================================================
+         TELA 2: INÍCIO / DASHBOARD
+    ================================================================== -->
+    <section id="screen-home" class="screen screen-padded">
+      <div class="home-header">
+        <div class="user-profile">
+          <div class="user-avatar">👩🏾</div>
+          <div>
+            <p class="greeting-sub">Olá,</p>
+            <h2 class="greeting-name">Lindalva</h2>
+          </div>
+        </div>
+
+        <button onclick="falarTexto('Olá Lindalva! Vamos estudar hoje?')" class="mascote-btn" title="Ouvir mascote">
+          <svg viewBox="0 0 80 80" class="mascote-svg-sm">
+            <circle cx="40" cy="40" r="37" fill="#E6F4EA" stroke="#1E9E63" stroke-width="2" />
+            <path d="M18 70 C18 54, 62 54, 62 70 Z" fill="#2563EB" />
+            <circle cx="40" cy="39" r="15" fill="#F2C185" />
+            <circle cx="34.5" cy="38" r="2.2" fill="#1E293B" />
+            <circle cx="45.5" cy="38" r="2.2" fill="#1E293B" />
+            <path d="M34 45 Q40 50 46 45" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="40" cy="26" rx="26" ry="6" fill="#FACC15" stroke="#CA8A04" stroke-width="1.8" />
+            <path d="M24 26 C24 14, 56 14, 56 26 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="1.8" />
+            <rect x="24" y="22.5" width="32" height="3.5" rx="1.5" fill="#DC2626" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de Progresso do Módulo -->
+      <div class="module-progress-box">
+        <div class="module-progress-labels">
+          <span id="home-modulo-nome" class="module-label">MÓDULO 4</span>
+          <span id="home-modulo-porcentagem" class="module-percent">75%</span>
+        </div>
+        <div class="progress-track">
+          <div id="home-modulo-barra" class="progress-fill" style="width: 75%;"></div>
+        </div>
+        <p id="home-nivel-badge" class="nivel-ativo-texto hidden"></p>
+      </div>
+
+      <!-- Cards Estrelas e Tempo -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">⭐</span>
+          <p id="home-estrelas-valor" class="stat-value">12</p>
+          <p class="stat-label">Estrelas</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🕒</span>
+          <p class="stat-value">45m</p>
+          <p class="stat-label">Tempo</p>
+        </div>
+      </div>
+
+      <!-- 3 Cards Principais (AULAS, PRATIQUE, NIVELAMENTO) -->
+      <div class="menu-cards-stack">
+        <button onclick="navegarPara('aulas')" class="menu-card">
+          <span class="menu-card-icon">📚</span>
+          <span class="menu-card-title">AULAS</span>
+        </button>
+
+        <button onclick="navegarPara('pratique_inicial')" class="menu-card">
+          <span class="menu-card-icon">🎙️</span>
+          <span class="menu-card-title">PRATIQUE</span>
+        </button>
+
+        <button onclick="iniciarNivelamento()" class="menu-card menu-card-highlight">
+          <div class="menu-card-top">
+            <span class="menu-card-icon">📊</span>
+            <span class="badge-diagnostico">Avaliação Diagnóstica</span>
+          </div>
+          <span class="menu-card-title">NIVELAMENTO</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 3: CATEGORIAS DE AULAS
+    ================================================================== -->
+    <section id="screen-aulas" class="screen screen-padded">
+      <div class="top-bar">
+        <button onclick="navegarPara('home')" class="btn-home-top">
+          <span class="icon-lg">🏠</span>
+          <span>Início</span>
+        </button>
+        <span class="top-title">Aulas</span>
+        <div class="spacer-w"></div>
+      </div>
+
+      <div class="categorias-stack">
+        <button onclick="abrirCategoriaAula('letras')" class="btn-categoria cat-letras">LETRAS</button>
+        <button onclick="abrirCategoriaAula('palavras')" class="btn-categoria cat-palavras">PALAVRAS</button>
+        <button onclick="abrirCategoriaAula('leitura')" class="btn-categoria cat-leitura">LEITURA</button>
+        <button onclick="abrirCategoriaAula('gramatica')" class="btn-categoria cat-gramatica">GRAMÁTICA</button>
+        <button onclick="abrirCategoriaAula('numeros')" class="btn-categoria cat-numeros">NÚMEROS</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 4: VÍDEOS DA CATEGORIA (COM CAPAS E YOUTUBE)
+    ================================================================== -->
+    <section id="screen-aulas_detalhe" class="screen screen-padded">
+      <div class="top-bar">
+        <button onclick="navegarPara('home')" class="btn-home-top">
+          <span class="icon-lg">🏠</span>
+          <span>Início</span>
+        </button>
+        <span id="aulas-detalhe-badge" class="category-pill">LETRAS</span>
+        <button onclick="navegarPara('aulas')" class="btn-back-arrow" title="Voltar">←</button>
+      </div>
+
+      <div id="aulas-lista-cards" class="aulas-cards-container">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 5: PRATIQUE - MENU INICIAL
+    ================================================================== -->
+    <section id="screen-pratique_inicial" class="screen screen-padded">
+      <div class="top-bar">
+        <button onclick="navegarPara('home')" class="btn-home-top">
+          <span class="icon-lg">🏠</span>
+          <span>Início</span>
+        </button>
+        <span class="top-title">Pratique</span>
+        <div class="spacer-w"></div>
+      </div>
+
+      <div class="pratique-grid">
+        <button onclick="abrirPratiqueLetras()" class="pratique-tile cat-letras">LETRAS</button>
+        <button onclick="abrirPratiquePalavras()" class="pratique-tile cat-palavras">PALAVRAS</button>
+        <button onclick="abrirPratiqueLeitura()" class="pratique-tile cat-leitura">LEITURA</button>
+        <button onclick="abrirPratiqueGramatica()" class="pratique-tile cat-gramatica">GRAMÁTICA</button>
+        <button onclick="abrirPratiqueNumeros()" class="pratique-tile cat-numeros">NÚMEROS</button>
+        <button onclick="abrirPratiqueTeste()" class="pratique-tile cat-teste">TESTE</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 6A: PRATIQUE • LETRAS
+    ================================================================== -->
+    <section id="screen-pratique_letras" class="screen screen-padded">
+      <div class="top-bar-sub">
+        <button onclick="navegarPara('pratique_inicial')" class="btn-voltar-txt">← Voltar</button>
+        <span class="pill-sub cat-letras">PRATIQUE • LETRAS</span>
+        <div class="spacer-w"></div>
+      </div>
+
+      <div id="letra-destaque-card" class="destaque-card border-letras">
+        <div class="destaque-left">
+          <div id="letra-destaque-box" class="letra-box-big">A <span>a</span></div>
+          <div>
+            <span id="letra-destaque-tipo" class="tag-tipo">VOGAL</span>
+            <p id="letra-destaque-exemplo" class="destaque-titulo">A de ABELHA 🐝</p>
+          </div>
+        </div>
+        <button onclick="repetirAudioLetraAtual()" class="btn-audio-round">🔊</button>
+      </div>
+
+      <p class="helper-center">Toque em qualquer letra para ouvir:</p>
+      <div id="alfabeto-grid" class="alfabeto-grid"></div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 6B: PRATIQUE • PALAVRAS DO COTIDIANO
+    ================================================================== -->
+    <section id="screen-pratique_palavras" class="screen screen-padded">
+      <div class="top-bar-sub">
+        <button onclick="navegarPara('pratique_inicial')" class="btn-voltar-txt">← Voltar</button>
+        <span class="pill-sub cat-palavras">PRATIQUE • PALAVRAS</span>
+        <div class="spacer-w"></div>
+      </div>
+
+      <div class="destaque-card border-palavras">
+        <div class="destaque-left">
+          <span id="palavra-destaque-emoji" class="emoji-xl">🏠</span>
+          <div>
+            <p id="palavra-destaque-nome" class="destaque-titulo-lg">CASA</p>
+            <p id="palavra-destaque-silabas" class="silabas-sub">CA - SA</p>
+            <p id="palavra-destaque-frase" class="frase-sub">Minha casa é acolhedora.</p>
+          </div>
+        </div>
+        <button onclick="repetirAudioPalavraAtual()" class="btn-audio-round">🔊</button>
+      </div>
+
+      <p class="helper-center">Toque nas palavras do dia a dia para escutar:</p>
+      <div id="palavras-grid" class="palavras-grid"></div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 6C: PRATIQUE • LEITURA GUIADA COM SUBLINHADO SINCRONIZADO
+    ================================================================== -->
+    <section id="screen-pratique_leitura" class="screen screen-padded justify-between">
+      <div>
+        <div class="top-bar-sub">
+          <button onclick="pararLeituraGuiada(); navegarPara('pratique_inicial')" class="btn-voltar-txt">← Voltar</button>
+          <span class="pill-sub cat-leitura">PRATIQUE • LEITURA</span>
+          <div class="spacer-w"></div>
+        </div>
+
+        <div id="leitura-seletor-frases" class="frases-tabs"></div>
+
+        <div class="leitura-board">
+          <div class="leitura-board-header">
+            <span id="leitura-frase-titulo" class="leitura-titulo">Frase 1 • Dia a dia</span>
+            <span id="leitura-status-texto" class="leitura-status">Toque em Iniciar Leitura</span>
+          </div>
+
+          <div id="leitura-palavras-container" class="leitura-palavras-area"></div>
+
+          <p class="leitura-dica">Dica: Você também pode tocar em qualquer palavra isolada para ouvi-la.</p>
+        </div>
+      </div>
+
+      <div class="leitura-controls">
+        <button id="btn-iniciar-leitura" onclick="iniciarLeituraGuiada()" class="btn-primary-full">
+          ▶️ Iniciar Leitura Automática
+        </button>
+        <button id="btn-parar-leitura" onclick="pararLeituraGuiada()" class="btn-danger-full hidden">
+          ⏹️ Parar Leitura
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 6D: PRATIQUE • GRAMÁTICA (SÍLABAS E CLASSIFICAÇÃO)
+    ================================================================== -->
+    <section id="screen-pratique_gramatica" class="screen screen-padded justify-between">
+      <div>
+        <div class="top-bar-sub">
+          <button onclick="navegarPara('pratique_inicial')" class="btn-voltar-txt">← Voltar</button>
+          <span id="gramatica-contador" class="pill-sub cat-gramatica">GRAMÁTICA (1/8)</span>
+          <button onclick="ouvirPerguntaGramatica()" class="btn-icon-only">🔊</button>
+        </div>
+
+        <div id="gramatica-quiz-area"></div>
+      </div>
+
+      <div id="gramatica-feedback-area"></div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 6E: PRATIQUE • NÚMEROS E QUANTIDADES
+    ================================================================== -->
+    <section id="screen-pratique_numeros" class="screen screen-padded">
+      <div class="top-bar-sub">
+        <button onclick="navegarPara('pratique_inicial')" class="btn-voltar-txt">← Voltar</button>
+        <span class="pill-sub cat-numeros">PRATIQUE • NÚMEROS</span>
+        <div class="spacer-w"></div>
+      </div>
+
+      <div class="destaque-card border-numeros">
+        <div class="destaque-left">
+          <span id="num-destaque-algarismo" class="num-box-big">1</span>
+          <div>
+            <p id="num-destaque-extenso" class="destaque-titulo-lg">UM</p>
+            <p id="num-destaque-emojis" class="num-emojis-row">🍎</p>
+          </div>
+        </div>
+        <button onclick="repetirAudioNumeroAtual()" class="btn-audio-round">🔊</button>
+      </div>
+
+      <p class="helper-center">Toque em cada linha para contar:</p>
+      <div id="numeros-lista" class="numeros-lista"></div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 6F: PRATIQUE • TESTE DE REVISÃO GERAL
+    ================================================================== -->
+    <section id="screen-pratique_teste" class="screen screen-padded justify-between">
+      <div>
+        <div class="top-bar-sub">
+          <button onclick="navegarPara('pratique_inicial')" class="btn-voltar-txt">← Voltar</button>
+          <span id="teste-contador" class="pill-sub cat-teste">TESTE GERAL (1/7)</span>
+          <button onclick="ouvirPerguntaTeste()" class="btn-icon-only">🔊</button>
+        </div>
+
+        <div class="progress-track mb-3">
+          <div id="teste-barra" class="progress-fill bg-orange" style="width: 14%;"></div>
+        </div>
+
+        <div id="teste-quiz-area"></div>
+      </div>
+
+      <div id="teste-footer-area"></div>
+    </section>
+
+    <!-- ==================================================================
+         TELA 7: NIVELAMENTO (AVALIAÇÃO DIAGNÓSTICA)
+    ================================================================== -->
+    <section id="screen-nivelamento" class="screen screen-padded justify-between">
+      <div>
+        <div class="top-bar-sub">
+          <button onclick="navegarPara('home')" class="btn-home-top">
+            <span class="icon-lg">🏠</span>
+            <span>Início</span>
+          </button>
+          <span id="diag-contador" class="top-title">Nivelamento (1/7)</span>
+          <div class="spacer-w"></div>
+        </div>
+
+        <div class="progress-track">
+          <div id="diag-barra" class="progress-fill" style="width: 14%;"></div>
+        </div>
+      </div>
+
+      <div id="diag-conteudo-central" class="diag-center">
+        <!-- Preenchido via JavaScript -->
+      </div>
+
+      <div id="diag-rodape">
+        <button onclick="registrarRespostaDiagnostico(false)" class="btn-nao-sei">
+          ❓ Ainda não sei
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         BARRA DE NAVEGAÇÃO INFERIOR FIXA
+    ================================================================== -->
+    <nav id="bottom-nav" class="bottom-nav hidden">
+      <button onclick="navegarPara('home')" data-nav="home" class="nav-btn active">
+        <span class="nav-icon">🏠</span>
+        <span>Início</span>
+      </button>
+      <button onclick="navegarPara('aulas')" data-nav="aulas" class="nav-btn">
+        <span class="nav-icon">📚</span>
+        <span>Aulas</span>
+      </button>
+      <button onclick="navegarPara('pratique_inicial')" data-nav="pratique" class="nav-btn">
+        <span class="nav-icon">🏆</span>
+        <span>Pratique</span>
+      </button>
+      <button onclick="abrirModalPerfil()" data-nav="perfil" class="nav-btn">
+        <span class="nav-icon">👤</span>
+        <span>Perfil</span>
+      </button>
+    </nav>
+
+    <!-- ==================================================================
+         MODAL DE PERFIL
+    ================================================================== -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h3 id="modal-titulo" class="modal-title">Perfil de Lindalva</h3>
+        <p id="modal-descricao" class="modal-desc"></p>
+        <div class="modal-buttons">
+          <button onclick="fecharModal()" class="btn-primary-full">Continuar</button>
+          <button onclick="fecharModal(); navegarPara('login')" class="btn-logout">Sair da Conta</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Arquivo JavaScript separado -->
+  <script src="script.js"></script>
+</body>
+</html>
